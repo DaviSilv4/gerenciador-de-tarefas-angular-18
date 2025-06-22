@@ -1,1 +1,33 @@
-<p>list works!</p>
+<div class="w-full flex justify-center">
+  <div class="flex flex-col w-full max-w-xl p-4 my-4">
+    <section data-testid="todo-list" class="space-y-4">
+      <h1 class="text-center">Tarefas Pendentes</h1>
+    
+      @for (task of penddingTask(); track task.title) {   
+          <div
+            class="card bg-primary text-primary-content"
+            data-testid="todo-list-item"
+          >
+            <div class="card-body">
+              <h2 class="card-title">{{ task.title }}</h2>
+            </div>
+          </div>
+      }
+    </section>
+
+    <section data-testid="completed-list" class="space-y-4">
+      <h1 class="text-center">Tarefas Concluidas</h1>
+
+       @for (task of completedTask(); track task.title) {   
+          <div
+            class="card bg-primary text-primary-content"
+            data-testid="completed-list-item"
+          >
+            <div class="card-body">
+              <h2 class="card-title">{{ task.title }}</h2>
+            </div>
+          </div>
+      }
+    </section>
+  </div>
+</div>

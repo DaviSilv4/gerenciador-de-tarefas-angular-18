@@ -1,10 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-interface Task {
-  title: string;
-  completed: boolean;
-}
+import { Task } from 'src/app/shared/interfaces/tasks.interface';
+import { TasksService } from 'src/app/shared/services/tasks.service';
 
 @Component({
   selector: 'app-list',
@@ -14,16 +11,17 @@ interface Task {
   styleUrl: './list.component.scss',
 })
 
-export class ListComponent {
+export class ListComponent implements OnInit {
+  tasksService = inject(TasksService);
+
   tasks = signal<Task[]>([
-    { title: 'Item 1', completed: false },
-    { title: 'Item 3', completed: false },
-    { title: 'Item 3', completed: false },
-    { title: 'Item 4', completed: true },
-    { title: 'Item 5', completed: true },
-    { title: 'Item 6', completed: true },
+    
   ]);
 
   completedTask = computed(() => this.tasks().filter(task => task.completed))
   penddingTask = computed(() => this.tasks().filter(task => !task.completed))
+
+  ngOnInit(): void {
+    this.tasksService.getAll().subscribe(tasks => this.tasks.set(tasks));
+  }
 }
